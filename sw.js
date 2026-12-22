@@ -3,7 +3,7 @@
 // Cachea la pantalla de carga y los iconos; la app en sí vive en Apps Script
 // y necesita conexión para funcionar.
 
-const CACHE = "mora-packaging-v1";
+const CACHE = "mora-packaging-v2";
 const ASSETS = [
   "./",
   "./index.html",
