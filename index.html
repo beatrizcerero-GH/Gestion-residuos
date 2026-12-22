@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORA Packaging</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#2d4a1f" />
+
+  <!-- iconos -->
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MORA" />
+
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #517737;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      text-align: center;
+      padding: 24px;
+      box-sizing: border-box;
+    }
+    img.logo {
+      width: 120px;
+      height: 120px;
+      border-radius: 24px;
+    }
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border: 4px solid rgba(255,255,255,0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    a.manual {
+      color: #ffffff;
+      text-decoration: underline;
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    p { margin: 0; font-size: 15px; opacity: 0.9; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <img class="logo" src="icons/icon-192.png" alt="MORA Packaging" />
+    <div class="spinner" role="status" aria-label="Cargando"></div>
+    <p>Abriendo MORA Packaging…</p>
+    <a class="manual" id="manual" href="#">Si no se abre, pulsa aquí</a>
+  </div>
+
+  <script>
+    // URL de la aplicación web de Apps Script (termina en /exec).
+    // Si algún día vuelves a desplegar la app y cambia la URL, edítala solo aquí.
+    var APP_URL = "https://script.google.com/macros/s/AKfycbyDFV0-_COhZISIs0g7CoswjmSdVvG-wLuYU9U29c89izFvJaLMpuOTBvK1YGeDVWRZGw/exec";
+
+    document.getElementById("manual").href = APP_URL;
+
+    // Registrar el service worker (necesario para poder "instalar" la app).
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+
+    // Redirigir a la aplicación. Pequeño retardo para que se registre el SW.
+    setTimeout(function () {
+      window.location.replace(APP_URL);
+    }, 400);
+  </script>
+</body>
+</html>
